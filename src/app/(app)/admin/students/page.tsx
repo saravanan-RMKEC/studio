@@ -1,21 +1,32 @@
+"use client";
+
 import { PlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/data-table";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import type { ColumnDef } from "@tanstack/react-table";
 
-const students = [
+type Student = {
+  id: string;
+  name: string;
+  class: string;
+  parent: string;
+  route: string;
+};
+
+const students: Student[] = [
   { id: "STU-001", name: "Alice Johnson", class: "5th Grade", parent: "Robert Johnson", route: "Route A" },
   { id: "STU-002", name: "Bob Williams", class: "6th Grade", parent: "Patricia Williams", route: "Route B" },
   { id: "STU-003", name: "Charlie Brown", class: "5th Grade", parent: "James Brown", route: "Route A" },
   { id: "STU-004", name: "Diana Miller", class: "7th Grade", parent: "Jennifer Miller", route: "Route C" },
 ];
 
-const columns = [
+const columns: ColumnDef<Student>[] = [
   {
     accessorKey: "name",
     header: "Name",
-    cell: ({ row }: any) => {
+    cell: ({ row }) => {
       const name = row.getValue("name") as string;
       return (
         <div className="flex items-center gap-2">

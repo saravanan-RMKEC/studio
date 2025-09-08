@@ -1,15 +1,27 @@
+"use client";
+
 import { DataTable } from "@/components/data-table";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import type { ColumnDef } from "@tanstack/react-table";
 
-const trips = [
+type Trip = {
+  id: string;
+  date: string;
+  route: string;
+  driver: string;
+  bus: string;
+  status: string;
+};
+
+const trips: Trip[] = [
   { id: "TRIP-001", date: "2024-07-29", route: "Route A", driver: "John Doe", bus: "BUS-001", status: "Completed" },
   { id: "TRIP-002", date: "2024-07-29", route: "Route B", driver: "Jane Smith", bus: "BUS-002", status: "Completed" },
   { id: "TRIP-003", date: "2024-07-30", route: "Route A", driver: "John Doe", bus: "BUS-001", status: "In Progress" },
   { id: "TRIP-004", date: "2024-07-30", route: "Route C", driver: "Harvey Specter", bus: "BUS-004", status: "Scheduled" },
 ];
 
-const columns = [
+const columns: ColumnDef<Trip>[] = [
   { accessorKey: "id", header: "Trip ID" },
   { accessorKey: "date", header: "Date" },
   { accessorKey: "route", header: "Route" },
@@ -18,9 +30,9 @@ const columns = [
   {
     accessorKey: "status",
     header: "Status",
-    cell: ({ row }: any) => {
+    cell: ({ row }) => {
       const status = row.getValue("status") as string;
-      let variant: "default" | "secondary" | "outline" = "default";
+      let variant: "default" | "secondary" | "outline" | "destructive" = "default";
       if (status === "Completed") variant = "default";
       if (status === "In Progress") variant = "secondary";
       if (status === "Scheduled") variant = "outline";
